@@ -1,0 +1,148 @@
+# =============================================================================
+# RUKZ PORTFOLIO VERSE — Profile README auto-update workflow
+#
+# WHERE THIS FILE GOES
+#   In your profile repository (github.com/JayDeRukz/JayDeRukz), save it as:
+#       .github/workflows/update-quest-log.yml
+#   And save the matching README.md at the root of that same repository.
+#
+# WHAT IT DOES
+#   Job 1 "quest-log" — pulls your public repositories from the GitHub API
+#   (forks hidden, newest first), rewrites the Quest Log table between the
+#   <!-- QUEST-LOG:START --> / <!-- QUEST-LOG:END --> markers in README.md,
+#   and commits the change if anything is different.
+#   Job 2 "snake" — regenerates the contribution-grid snake animation and
+#   publishes it to the `output` branch, where README.md reads it from.
+#
+# WHEN IT RUNS
+#   GitHub cannot fire a workflow in this repo when you push to a *different*
+#   repo, so the quest log refreshes on a schedule (every 6 hours) instead —
+#   a new project shows up the same day. You can also run it instantly:
+#   repo page → Actions → "Update Quest Log" → Run workflow.
+#   No secrets or tokens to set up: it uses the automatic GITHUB_TOKEN.
+# =============================================================================
+
+name: 🕹️ Update Quest Log
+
+on:
+  schedule:
+    # Every 6 hours (UTC). GitHub may delay scheduled runs when busy.
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [README.md]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-quest-log
+  cancel-in-progress: false
+
+jobs:
+  quest-log:
+    name: Rewrite the Quest Log from GitHub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rewrite the Quest Log in README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: JayDeRukz
+        run: |
+          python - <<'PY'
+          import datetime, json, os, re, sys, urllib.request
+
+          USERNAME = os.environ.get("GITHUB_USERNAME", "JayDeRukz")
+          README = "README.md"
+          START = "<!-- QUEST-LOG:START -->"
+          END = "<!-- QUEST-LOG:END -->"
+
+          def clean(description):
+              if not description:
+                  return "No description yet."
+              text = " ".join(description.split()).replace("|", "/")
+              return text[:117] + "..." if len(text) > 120 else text
+
+          request = urllib.request.Request(
+              f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated",
+              headers={"User-Agent": "quest-log-updater",
+                       "Accept": "application/vnd.github+json"},
+          )
+          token = os.environ.get("GITHUB_TOKEN")
+          if token:
+              request.add_header("Authorization", f"Bearer {token}")
+          with urllib.request.urlopen(request) as response:
+              repos = [r for r in json.load(response) if not r["fork"]]
+          repos.sort(key=lambda r: r["updated_at"], reverse=True)
+
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          lines = [
+              f"**Quests cleared:** {len(repos)} public repositories · "
+              f"**Last synced:** {today} _(auto-updated by GitHub Actions)_",
+              "",
+              "| # | Quest (Repository) | Language | Stars | Last Updated |",
+              "| --- | --- | --- | --- | --- |",
+          ]
+          for i, repo in enumerate(repos, 1):
+              language = repo.get("language") or "—"
+              lines.append(
+                  f"| {i} | [{repo['name']}]({repo['html_url']}) — {clean(repo.get('description'))} "
+                  f"| {language} | ⭐ {repo['stargazers_count']} | {repo['updated_at'][:10]} |"
+              )
+          block = "\n".join(lines)
+
+          with open(README, encoding="utf-8") as handle:
+              content = handle.read()
+          pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.DOTALL)
+          if not pattern.search(content):
+              print(f"ERROR: {START} / {END} markers not found in {README}", file=sys.stderr)
+              sys.exit(1)
+          updated = pattern.sub(f"{START}\n{block}\n{END}", content)
+          if updated != content:
+              with open(README, "w", encoding="utf-8") as handle:
+                  handle.write(updated)
+              print(f"Quest log updated: {len(repos)} repositories.")
+          else:
+              print("Quest log already up to date.")
+          PY
+
+      - name: Commit the Quest Log if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet README.md; then
+            echo "No changes — nothing to commit."
+          else
+            git add README.md
+            git commit -m "chore: update quest log [skip ci]"
+            git push
+          fi
+
+  snake:
+    name: Regenerate the contribution snake
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate the snake animation
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Publish the snake to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
