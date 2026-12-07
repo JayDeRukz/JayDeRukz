@@ -50,7 +50,179 @@
 
 ---
 
+## 🎲 PLAYABLE QUEST — A TEXT ADVENTURE IN THIS README
+
+_No JavaScript, no install — just click. Each choice opens the next part of the story. Play in order from the Meadow to the Portal of Contact, or skip ahead to the full zones below._
+
+<details>
+<summary><strong>▶ START QUEST — Enter the Meadow of Origins 🌿</strong></summary>
+
+### 🌿 Meadow of Origins
+
+You spawn at the edge of a bright meadow. A weathered sign reads: **PLAYER 1 — JITHMITHA RUKSHAN**. Class: Software Engineer — AI &amp; IoT spec. Guild: NIBM — BSc (Hons) Computer Science with Applied Artificial Intelligence (Coventry University), Batch 26.1P. Home Base: Sri Lanka.
+
+Two objects glitter in the grass. Open one — or open both — then take the forest path.
+
+<details>
+<summary>🎓 Pick up the Education Scroll</summary>
+
+**Higher National Diploma in Software Engineering** — National Institute of Business Management (NIBM), specialised in AI, Robotics, and IoT. Interests marked in the margin: AI &amp; Machine Learning · Robotics &amp; Arduino · IoT Development · Data Analysis · Cybersecurity · Mobile Development · Web Development.
+
+_You gain +1 Curiosity. "Always curious, always learning! 🚀"_
+
+</details>
+
+<details>
+<summary>🛡️ Pick up the Guardian Shield</summary>
+
+**Certificate: Introduction to Cybersecurity** — Cisco Networking Academy. Security fundamentals and best practices, etched along the rim.
+
+_You gain +1 Vigilance._
+
+</details>
+
+<details>
+<summary><strong>▶ Take the forest path — Enter the Forest of Skills 🌲</strong></summary>
+
+### 🌲 Forest of Skills
+
+The trees here hum with code. Eight skill totems stand in a clearing, each carved with its level:
+
+```text
+Web Development          ██████████████████░░  90%
+C#                       █████████████████░░░  85%
+Arduino & IoT            █████████████████░░░  85%
+Java                     ████████████████░░░░  80%
+Mobile App Development   █████████████░░░░░  75%
+Data Analysis            ██████████████░░░░░░  70%
+Cybersecurity            █████████████░░░░░░░  65%
+AI & Machine Learning    ████████████░░░░░░░░  60%
+```
+
+A ninth totem is still being carved: **Now levelling up — Advanced AI &amp; Deep Learning**.
+
+<details>
+<summary>⚔️ Train at the Web Grove</summary>
+
+Web Development stands tallest here at **90%**, backed by C# at **85%**, Java at **80%**, and Mobile App Development at **75%**.
+
+_You gain +1 Craft._
+
+</details>
+
+<details>
+<summary>🤖 Visit the Tinkerer's Clearing</summary>
+
+Arduino &amp; IoT glows at **85%**, with Data Analysis at **70%**, Cybersecurity at **65%**, and AI &amp; Machine Learning at **60%** — the newest flame, and the one being levelled up next.
+
+_You gain +1 Ingenuity._
+
+</details>
+
+<details>
+<summary><strong>▶ Push open the stone gate — Enter the Ruins of Creations 🏛️</strong></summary>
+
+### 🏛️ Ruins of Creations
+
+Five pillars rise from the ruins, each one a finished build. Inspect any pillar, then head for the village lights.
+
+<details>
+<summary>💻 Inspect the Inventory Pillar</summary>
+
+**Inventory Management System** — Desktop Application. Real-time tracking, automated alerts, detailed reporting. Built with C#, .NET, SQL Server, WPF.
+
+</details>
+
+<details>
+<summary>🏪 Inspect the Retail Pillar</summary>
+
+**Retail Store Management System** — Business Solution. Point-of-sale, inventory tracking, sales analytics, customer management. Built with C#, Entity Framework, SQL Server, Crystal Reports.
+
+</details>
+
+<details>
+<summary>🤖 Inspect the Cart and Robot Pillars</summary>
+
+**Smart Shopping Cart** — IoT Project. Arduino-powered cart that avoids obstacles, weighs items, and sends the bill via Bluetooth. Built with Arduino, C++, Bluetooth, Sensors, Mobile App.
+
+**Autonomous Firefighting Robot** — Robotics &amp; IoT _(in progress)_. Detects and extinguishes fires using sensors and automated systems. Built with Arduino, IoT, Sensors, Robotics.
+
+</details>
+
+<details>
+<summary>📈 Inspect the Data Pillar</summary>
+
+**LMS Usage Statistics Report** — Data Analysis. Analysis of NIBM LMS usage patterns for educational improvements. Built with Python, Pandas, Matplotlib, SQL.
+
+_The full Quest Log — every public repository, auto-updated — is in LV3 below._
+
+</details>
+
+<details>
+<summary><strong>▶ Follow the lanterns — Enter the Village of Services 🏘️</strong></summary>
+
+### 🏘️ Village of Services
+
+Three workshops line the village square, each with its door open:
+
+<details>
+<summary>🔌 Knock at the IoT Workshop</summary>
+
+**Arduino &amp; IoT Projects** — Custom IoT solutions, sensor integration, and embedded systems for smart automation and monitoring: sensor integration, wireless communication, real-time monitoring, custom hardware.
+
+</details>
+
+<details>
+<summary>🌐 Knock at the Web Studio</summary>
+
+**Web Design &amp; Development** — Modern, responsive websites and web applications: responsive design, modern frameworks, SEO optimisation, user-experience focus.
+
+</details>
+
+<details>
+<summary>🤖 Knock at the Robotics Barn</summary>
+
+**Robotics Systems** — Basic to intermediate robotics: autonomous navigation, sensor integration, control systems, custom automation.
+
+</details>
+
+_The villagers point you onward: the Portal is humming just past the square._
+
+<details>
+<summary><strong>▶ Step through the Portal of Contact 🌀</strong></summary>
+
+### 🌀 Portal of Contact — Final Zone
+
+You made it through all five zones. The Portal is open — pick your channel:
+
+| Portal | Link |
+| --- | --- |
+| 📧 **Email** | [jimmy.rukz@gmail.com](mailto:jimmy.rukz@gmail.com) |
+| 📱 **Phone** | +94 74 001 7973 |
+| 💼 **LinkedIn** | [jithmitha-rukshan-85686b337](https://www.linkedin.com/in/jithmitha-rukshan-85686b337) |
+| 🐙 **GitHub** | [github.com/JayDeRukz](https://github.com/JayDeRukz) |
+| 📸 **Instagram** | [@itz_rookie_xr](https://www.instagram.com/itz_rookie_xr?igsh=cGtxNHI5aWxveHNi) |
+
+### ⭐ QUEST COMPLETE — THANKS FOR PLAYING ⭐
+
+**Want to start a co-op quest? Hit Hire Me at [jimmy.rukz@gmail.com](mailto:jimmy.rukz@gmail.com)**
+
+_Status: 🟢 Open to work._
+
+</details>
+
+</details>
+
+</details>
+
+</details>
+
+</details>
+
+---
+
 ## 🌿 LV1 — MEADOW OF ORIGINS · ABOUT
+
 
 - 🎓 **Higher National Diploma in Software Engineering** — National Institute of Business Management (NIBM), specialised in AI, Robotics, and IoT
 - 🛡️ **Certificate: Introduction to Cybersecurity** — Cisco Networking Academy (security fundamentals and best practices)
